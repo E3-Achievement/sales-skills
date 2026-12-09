@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Skills</title>
+<style>
+html,body{margin:0}
+body{background:#efeaf5}
+.bd{--ink:#1c1526;--orange:#f47b20;--orangeD:#c2560c;--purple:#6b3fa0;--soft:#fff4e6;--line:#d9cfe6;--good:#1d7a38;--goodbg:#e4f5e9;--bad:#b3261e;--badbg:#fdeceb;--tray:#ece6f4;--slot:#fff;--muted:#5b4d70;
+  --spotBill:380px;--spotCoin:190px;--slotH:118px;--slotPic:58px;--btnPic:58px;--fs:19px;--big:56px;
+  font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif;color:var(--ink);font-size:var(--fs);line-height:1.4;min-height:100vh;background:#efeaf5}
+.bd.size-regular{--spotBill:300px;--spotCoin:150px;--slotH:96px;--slotPic:46px;--btnPic:46px;--fs:17px;--big:46px}
+.bd.size-xl{--spotBill:460px;--spotCoin:230px;--slotH:140px;--slotPic:70px;--btnPic:70px;--fs:22px;--big:66px}
+.bd.adult{--ink:#17202b;--orange:#2f6f9f;--orangeD:#2f6f9f;--purple:#23405e;--soft:#eef4fa;--line:#cfd6e0;--tray:#e8edf3;--muted:#4a5563;font-family:"Segoe UI",Verdana,Arial,sans-serif;background:#f1f4f8}
+.bd *{box-sizing:border-box}
+.bd [hidden]{display:none!important}
+.bd .wrap{max-width:1000px;margin:0 auto;padding:14px 14px 48px}
+.bd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bd .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 12px}
+.bd .top h1{margin:0;font-size:calc(var(--fs) * 1.5);color:var(--purple);line-height:1.15}
+.bd .he{margin-right:8px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.bd .timer{font-weight:700;font-variant-numeric:tabular-nums;background:#fff;border:2px solid var(--line);border-radius:12px;padding:4px 12px}
+.bd .panel{background:#fff;border:3px dashed var(--purple);border-radius:18px;padding:16px 18px;margin-bottom:14px}
+.bd.adult .panel{border:2px solid var(--line);border-radius:10px}
+.bd h2{margin:0;font-size:calc(var(--fs) * 1.25);color:var(--purple);line-height:1.2}
+.bd h2:focus{outline:none}
+.bd h3{margin:0 0 6px;font-size:var(--fs);color:var(--purple)}
+.bd .hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.bd .note{margin:4px 0 10px;color:var(--muted)}
+.bd .say{font-size:calc(var(--fs) * 1.1);border:2px solid var(--purple);background:#fff;border-radius:12px;padding:2px 10px;cursor:pointer;line-height:1.3;min-width:48px;min-height:44px;flex:0 0 auto;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.bd .say:hover{background:var(--soft)}
+.bd button:focus-visible,.bd input:focus-visible{outline:4px solid var(--orange);outline-offset:3px}
+.bd .prog{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;margin:4px 0 10px}
+.bd .dots{display:flex;gap:6px}
+.bd .dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--purple);display:inline-block}
+.bd .dots i.on{background:var(--purple)}
+.bd .dots i.cur{box-shadow:0 0 0 3px var(--orange)}
+/* start */
+.bd ol.levels{margin:6px 0 12px;padding-left:28px}
+.bd ol.levels li{margin:4px 0}
+.bd .namefld{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.bd .namefld label{font-weight:700}
+.bd .namefld input{font:inherit;font-size:calc(var(--fs) * 1.1);padding:10px 14px;border:3px solid var(--line);border-radius:12px;min-width:min(320px,100%);flex:1 1 240px;min-height:var(--big)}
+.bd .bigbtn{font:inherit;font-weight:700;font-size:calc(var(--fs) * 1.15);border:0;border-radius:16px;padding:12px 26px;cursor:pointer;background:var(--orangeD);color:#fff;box-shadow:inset 0 -5px 0 rgba(0,0,0,.22);min-height:var(--big)}
+.bd.adult .bigbtn{box-shadow:none;border-radius:10px}
+.bd .bigbtn.purple{background:var(--purple)}
+.bd .tbtn{font:inherit;font-weight:700;border:3px solid var(--purple);background:#fff;color:var(--purple);border-radius:14px;padding:8px 16px;cursor:pointer;min-height:var(--big)}
+.bd.adult .tbtn{border-width:2px;border-radius:10px}
+.bd .tbtn:disabled,.bd .bigbtn:disabled{opacity:.4;cursor:not-allowed}
+.bd .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+/* feedback */
+.bd .fb{border-radius:14px;padding:10px 14px;margin:10px 0;font-weight:700;display:flex;gap:10px;align-items:center;border:3px solid}
+.bd .fb.good{background:var(--goodbg);color:var(--good);border-color:#7cc492}
+.bd .fb.bad{background:var(--badbg);color:var(--bad);border-color:#e8a19b}
+.bd .fb.info{background:var(--soft);color:var(--ink);border-color:#f6c89a}
+.bd.adult .fb.info{border-color:#9fb8d1}
+.bd .fb .say{border-color:currentColor}
+.bd .fb span.t{flex:1}
+/* sort level */
+.bd .stage{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0}
+.bd .spot{background:radial-gradient(ellipse at 50% 40%,#fff 0,#f6f1fb 70%);border:3px solid var(--line);border-radius:18px;padding:16px;display:flex;align-items:center;justify-content:center;min-height:calc(var(--spotCoin) + 36px);width:min(100%,calc(var(--spotBill) + 40px))}
+.bd.adult .spot{background:#fff}
+.bd .spot img.bill{width:var(--spotBill);max-width:100%;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.bd .spot img.coin{width:calc(var(--spotCoin) * var(--rel,1));max-width:100%;height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.bd .spot.pop img{animation:bdpop .35s ease-out}
+@keyframes bdpop{from{transform:scale(.8);opacity:.3}to{transform:none;opacity:1}}
+.bd .drawer{background:var(--tray);border:3px solid #b9aed0;border-radius:18px;padding:12px;margin-top:8px}
+.bd.adult .drawer{border-color:var(--line)}
+.bd .drow{border-radius:14px;padding:6px;margin-bottom:8px}
+.bd .drow:last-child{margin-bottom:0}
+.bd .drow.glow{box-shadow:0 0 0 4px var(--orange);background:var(--soft)}
+.bd .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bd .slotwrap{position:relative}
+.bd .slot{font:inherit;width:100%;min-height:var(--slotH);padding-top:30px!important;background:var(--slot);border:3px solid #b9aed0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:8px 6px;color:var(--ink);position:relative;box-shadow:inset 0 -5px 0 rgba(0,0,0,.06)}
+.bd .slot:hover:not(:disabled){border-color:var(--purple)}
+.bd .slot .plate{font-weight:700;font-size:calc(var(--fs) * 1.2);background:#f3eefa;border:2px solid #b9aed0;border-radius:9px;padding:1px 10px;font-variant-numeric:tabular-nums}
+.bd.adult .slot .plate{background:#f4f6f9}
+.bd .slot img{max-height:var(--slotPic);max-width:90%;object-fit:contain}
+.bd .slot img.ghost{opacity:.25;filter:grayscale(1)}
+.bd .slot.done{background:#f3fbf5;border-color:#7cc492;cursor:default}
+.bd .slot.done .plate{background:var(--goodbg);border-color:#7cc492;color:var(--good)}
+.bd .slot .badge{position:absolute;top:6px;right:8px;font-weight:700;color:var(--good);font-size:calc(var(--fs) * 1.1)}
+.bd .slot.nope{border-color:var(--bad);background:var(--badbg);animation:bdshake .35s}
+.bd .slot.nope .badge{color:var(--bad)}
+.bd .slot.glow{box-shadow:0 0 0 5px var(--orange);border-color:var(--orangeD)}
+@keyframes bdshake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.bd .slotwrap .say.mini{position:absolute;top:6px;left:6px;font-size:calc(var(--fs) * .85);min-width:38px;min-height:36px;padding:0 6px}
+/* change level */
+.bd .target{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;background:var(--soft);border:3px solid var(--orange);border-radius:18px;padding:12px 18px;margin:6px 0 10px}
+.bd .target:focus{outline:none}
+.bd .target .lab{font-weight:700;font-size:calc(var(--fs) * 1.1)}
+.bd .target .amt{font-weight:700;font-size:calc(var(--fs) * 2.6);color:var(--purple);font-variant-numeric:tabular-nums;line-height:1}
+.bd .tally{display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:center;font-weight:700;font-size:calc(var(--fs) * 1.05);margin:4px 0}
+.bd .tally .over{color:var(--bad)} .bd .tally .ok{color:var(--good)}
+.bd .meter{height:18px;border-radius:9px;background:#e6e0ee;border:2px solid var(--line);overflow:hidden;margin:6px 0 12px}
+.bd .meter div{height:100%;background:var(--purple);transition:width .2s}
+.bd .meter.full div{background:var(--good)}
+.bd .meter.over div{background:repeating-linear-gradient(45deg,var(--bad) 0 10px,#d9534f 10px 20px)}
+.bd .tray{min-height:calc(var(--btnPic) + 34px);background:var(--tray);border:3px dashed #b9aed0;border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bd .tray .emptytxt{color:var(--muted);padding:6px}
+.bd .chip{font:inherit;font-weight:700;display:flex;align-items:center;gap:6px;background:#fff;border:2px solid #b9aed0;border-radius:12px;padding:4px 8px;cursor:pointer;min-height:48px}
+.bd .chip img{max-height:calc(var(--btnPic) * .7);max-width:calc(var(--btnPic) * 1.4);object-fit:contain}
+.bd .chip .x{color:var(--bad);font-size:calc(var(--fs) * .9)}
+.bd .chip.glow{box-shadow:0 0 0 4px var(--orange)}
+.bd .bank h3{margin-top:12px}
+.bd .mbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:8px}
+.bd .mbtn{font:inherit;background:#fff;border:3px solid #b9aed0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:8px 6px;min-height:calc(var(--btnPic) + 52px);color:var(--ink);box-shadow:inset 0 -5px 0 rgba(0,0,0,.06)}
+.bd .mbtn:hover:not(:disabled){border-color:var(--purple)}
+.bd .mbtn:active:not(:disabled){transform:scale(.96)}
+.bd .mbtn:disabled{opacity:.45;cursor:not-allowed}
+.bd .mbtn img{max-height:var(--btnPic);max-width:92%;object-fit:contain}
+.bd .mbtn img.coin{height:calc(var(--btnPic) * 1.25 * var(--rel,1));max-height:none;width:auto}
+.bd .mbtn .plate{font-weight:700;font-size:calc(var(--fs) * 1.1);font-variant-numeric:tabular-nums}
+.bd .mbtn .nm{font-size:calc(var(--fs) * .8);color:var(--muted)}
+.bd .mbtn.glow{box-shadow:0 0 0 5px var(--orange);border-color:var(--orangeD)}
+/* finish */
+.bd .result{text-align:center}
+.bd .result h2{font-size:calc(var(--fs) * 1.6);display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.bd .score{display:inline-flex;flex-direction:column;align-items:center;background:var(--soft);border:3px solid var(--orange);border-radius:18px;padding:10px 26px;margin:8px 0}
+.bd .score b{font-size:calc(var(--fs) * 2.6);color:var(--purple);line-height:1.05}
+.bd .verdict{font-weight:700;font-size:calc(var(--fs) * 1.15);margin:6px 0}
+.bd .verdict.pass{color:var(--good)} .bd .verdict.fail{color:var(--bad)}
+.bd ul.lines{list-style:none;padding:0;margin:8px 0;text-align:center}
+.bd ul.lines li{margin:3px 0}
+.bd .sendbox{text-align:left;margin-top:12px;border-top:2px solid var(--line);padding-top:12px}
+.bd .sendbox .acts{justify-content:center}
+.bd .msg{text-align:center;font-weight:700;min-height:1.4em;color:var(--good)}
+.bd details{margin-top:10px;text-align:left}
+.bd details summary{cursor:pointer;font-weight:700;color:var(--purple)}
+.bd pre.rep{white-space:pre-wrap;word-break:break-all;background:#f8f6fb;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;max-height:260px;overflow:auto}
+.bd .sent{background:var(--goodbg);color:var(--good);border:2px solid #7cc492;border-radius:12px;padding:10px;font-weight:700;margin:10px 0}
+.bd{--pic:240px;--card:150px}
+.bd.size-regular{--pic:190px;--card:120px}
+.bd.size-xl{--pic:320px;--card:190px}
+.bd .seqslots{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--card) * .9),1fr));gap:10px;margin:6px 0}
+.bd .sslot{border:3px dashed #b9aed0;border-radius:14px;min-height:calc(var(--card) * .85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:30px 6px 8px;background:#fff;position:relative;text-align:center}
+.bd .sslot .n{position:absolute;top:5px;left:7px;width:28px;height:28px;border-radius:50%;background:var(--purple);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+.bd .sslot .q{font-size:calc(var(--fs) * 2);font-weight:700;color:var(--orangeD)}
+.bd .sslot.cur{border-color:var(--orange);background:var(--soft);border-style:solid}
+.bd .sslot.done{border-style:solid;border-color:#7cc492;background:#f3fbf5}
+.bd .sslot img{max-width:92%;max-height:calc(var(--card) * .55);object-fit:contain;border-radius:8px}
+.bd .sslot .lb{font-size:calc(var(--fs) * .8);font-weight:700;line-height:1.2}
+.bd .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--card),1fr));gap:12px;margin:6px 0}
+.bd .cardwrap{position:relative}
+.bd .pcard{font:inherit;width:100%;background:#fff;border:3px solid #b9aed0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 8px;cursor:pointer;color:var(--ink);min-height:calc(var(--card) + 24px);box-shadow:inset 0 -5px 0 rgba(0,0,0,.06);position:relative}
+.bd .pcard:hover:not(:disabled){border-color:var(--purple)}
+.bd .pcard img{width:100%;max-height:var(--card);object-fit:contain;border-radius:8px}
+.bd .pcard .lb{font-weight:700;line-height:1.2}
+.bd .pcard.glow{box-shadow:0 0 0 5px var(--orange);border-color:var(--orangeD)}
+.bd .pcard.nope{border-color:var(--bad);background:var(--badbg);animation:bdshake .35s}
+.bd .pcard.out{opacity:.45;cursor:not-allowed;border-color:var(--bad)}
+.bd .pcard.out img{filter:grayscale(1)}
+.bd .pcard.right{border-color:#7cc492;background:#f3fbf5}
+.bd .pcard:disabled{cursor:default}
+.bd .pcard .badge{position:absolute;top:6px;left:8px;font-weight:700;font-size:calc(var(--fs) * 1.2)}
+.bd .pcard.out .badge{color:var(--bad)} .bd .pcard.right .badge{color:var(--good)}
+.bd .cardwrap .say.mini{position:absolute;top:6px;right:6px;font-size:calc(var(--fs) * .85);min-width:38px;min-height:36px;padding:0 6px}
+.bd .scene{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0 10px;padding:12px;background:radial-gradient(ellipse at 50% 40%,#fff 0,#f6f1fb 70%);border:3px solid var(--line);border-radius:18px}
+.bd.adult .scene{background:#fff}
+.bd .scene:focus{outline:none}
+.bd .scene img{width:min(100%,calc(var(--pic) * 1.4));max-height:calc(var(--pic) * 1.1);object-fit:contain;border-radius:12px}
+.bd .scene.pop img{animation:bdpop .35s ease-out}
+.bd .scene .cap{font-weight:700;font-size:calc(var(--fs) * 1.25);text-align:center;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.bd .ask{font-weight:700;font-size:calc(var(--fs) * 1.1);text-align:center;margin:6px 0}
+.bd .yn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.bd .ynbtn{font:inherit;font-weight:700;font-size:calc(var(--fs) * 1.3);min-height:calc(var(--big) * 1.6);border-radius:16px;border:4px solid;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px}
+.bd .ynbtn .ic{font-size:calc(var(--fs) * 1.6)}
+.bd .ynbtn.yes{border-color:var(--good);color:var(--good)}
+.bd .ynbtn.no{border-color:var(--bad);color:var(--bad)}
+.bd .ynbtn.yes.picked{background:var(--goodbg)} .bd .ynbtn.no.picked{background:var(--badbg)}
+.bd .ynbtn{flex-wrap:wrap;align-content:center}
+.bd .ynbtn .tag{flex-basis:100%;text-align:center;font-size:calc(var(--fs) * .8);color:var(--ink)}
+.bd .ynbtn.wrongpick{background:#f1eef4;border-style:dashed;opacity:1!important}
+.bd .ynbtn.glow{box-shadow:0 0 0 6px var(--orange)}
+.bd .ynbtn:disabled{cursor:default}
+.bd .ynbtn:disabled:not(.picked):not(.glow){opacity:.45}
+.bd .qcard{background:#fff;border:3px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;align-items:center;margin:6px 0 10px}
+.bd .qcard:focus{outline:none}
+.bd .qcard.pop{animation:bdpop .35s ease-out}
+.bd .qcard img{max-width:min(100%,calc(var(--pic) * 1.4));max-height:var(--pic);object-fit:contain;border-radius:12px}
+.bd .qtext{font-size:calc(var(--fs) * 1.25);font-weight:700;margin:0;text-align:center;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;line-height:1.3}
+.bd .opts{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.bd .optrow{display:flex;gap:8px;align-items:center}
+.bd .opt{flex:1;font:inherit;font-weight:700;text-align:left;display:flex;align-items:center;gap:12px;background:#fff;border:3px solid #b9aed0;border-radius:14px;padding:10px 14px;min-height:var(--big);cursor:pointer;color:var(--ink);box-shadow:inset 0 -4px 0 rgba(0,0,0,.05)}
+.bd.adult .opt{border-width:2px;border-radius:10px}
+.bd .opt:hover:not(:disabled){border-color:var(--purple)}
+.bd .opt .let{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center}
+.bd .opt .ot{flex:1}
+.bd .opt .mark{font-size:calc(var(--fs) * 1.2)}
+.bd .opt:disabled{cursor:default}
+.bd .opt.out{opacity:.55;border-color:var(--bad)} .bd .opt.out .ot{text-decoration:line-through} .bd .opt.out .let{background:var(--bad)} .bd .opt.out .mark{color:var(--bad)}
+.bd .opt.nope{background:var(--badbg);animation:bdshake .35s}
+.bd .opt.glow{box-shadow:0 0 0 5px var(--orange);border-color:var(--orangeD)}
+.bd .opt.right{border-color:#7cc492;background:#f3fbf5} .bd .opt.right .let{background:var(--good)} .bd .opt.right .mark{color:var(--good)}
+@media (max-width:640px){.bd{--card:120px;--pic:200px}.bd .yn{gap:8px}}
+@media (max-width:640px){
+  .bd .slots,.bd .mbtns{grid-template-columns:repeat(2,1fr)}
+  .bd{--spotBill:min(300px,82vw);--fs:18px}
+  .bd .target .amt{font-size:calc(var(--fs) * 2.2)}
+}
+@media (prefers-reduced-motion:reduce){.bd *{animation:none!important;transition:none!important}}
+@media print{
+  .bd .acts,.bd .say,.bd .sendbox .acts,.bd .bigbtn,.bd .tbtn{display:none!important}
+  .bd details{display:block} .bd details>*{display:block}
+  .bd pre.rep{max-height:none}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function salesRuntime(CFG){
+  'use strict';
+  var root = document.getElementById('root');
+  function add(el, k){
+    if (k == null || k === false) return;
+    if (Array.isArray(k)) { k.forEach(function(x){ add(el, x); }); return; }
+    el.appendChild(typeof k === 'object' ? k : document.createTextNode(String(k)));
+  }
+  function h(tag, props){
+    var el = document.createElement(tag);
+    if (props) for (var k in props) {
+      var v = props[k];
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'value') el.value = v;
+      else if (k.slice(0, 2) === 'on' && typeof v === 'function') el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (var i = 2; i < arguments.length; i++) add(el, arguments[i]);
+    return el;
+  }
+  var EMOJI_RE = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2190}-\u{21FF}‍️]/gu;
+  var F = CFG.look !== 'adult';
+  var canSpeak = CFG.readAloud !== 'off' && ('speechSynthesis' in window);
+  var auto = canSpeak && CFG.readAloud === 'auto';
+  var STEPS = CFG.steps || [], SAFE = CFG.safe || [], TOOLS = CFG.tools || [];
+  var toolById = {};
+  TOOLS.forEach(function(t){ toolById[t.id] = t; });
+  var TASKS = (CFG.tasks || []).filter(function(t){ return toolById[t.tool]; });
+  var YES = CFG.yesName || 'Good', NO = CFG.noName || 'Not good';
+  var SEQNAME = CFG.seqName || 'Steps in order';
+  var LEVELS = [];
+  if (CFG.levels.seq && STEPS.length >= 2) LEVELS.push('seq');
+  if (CFG.levels.safe && SAFE.length) LEVELS.push('safe');
+  if (CFG.levels.tool && TASKS.length && TOOLS.length >= 2) LEVELS.push('tool');
+  var MCQ = (CFG.mcq || []).map(function(q){
+    var opts = [];
+    (q.opts || []).forEach(function(o, i){ if (String(o || '').trim()) opts.push({t:String(o).trim(), ok:i === +q.ans}); });
+    return {id:q.id, q:q.q, why:q.why, src:q.src || null, opts:opts};
+  }).filter(function(q){ return q.q && q.opts.length >= 2 && q.opts.some(function(o){ return o.ok; }); });
+  var TF = (CFG.tf || []).filter(function(t){ return t.q; });
+  if (CFG.levels.mc && MCQ.length) LEVELS.push('mc');
+  if (CFG.levels.tf && TF.length) LEVELS.push('tf');
+  if (!LEVELS.length) LEVELS.push(STEPS.length >= 2 ? 'seq' : SAFE.length ? 'safe' : TASKS.length ? 'tool' : MCQ.length ? 'mc' : 'tf');
+
+  function words(t){
+    return String(t || '').replace(/&/g, ' and ').replace(EMOJI_RE, ' ').replace(/[✓✗✕↩⚠"]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function speak(t){
+    try {
+      var s = words(t);
+      if (!s || !canSpeak) return;
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(s);
+      u.rate = +CFG.rate || 0.85;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  var live = h('div', {class:'bd-sr', 'aria-live':'polite', role:'status'});
+  document.body.appendChild(live);
+  function announce(t){ live.textContent = ''; setTimeout(function(){ live.textContent = words(t); }, 40); }
+  function tell(t){ announce(t); if (auto) speak(t); }
+  function sayBtn(text, label, cls){
+    if (!canSpeak) return null;
+    return h('button', {type:'button', class:'say' + (cls ? ' ' + cls : ''), title:'Read aloud', 'aria-label':label || 'Read aloud',
+      onclick:function(e){ e.stopPropagation(); speak(typeof text === 'function' ? text() : text); }}, '🔊');
+  }
+  function shuffle(a){ var b = a.slice(); for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = b[i]; b[i] = b[j]; b[j] = t; } return b; }
+  function lc(s){ s = String(s || ''); return s.charAt(0).toLowerCase() + s.slice(1); }
+  function img(it, alt){ return h('img', {src:it.src, alt:alt || '', draggable:'false'}); }
+  function fmtTime(s){ var m = Math.floor(s / 60), r = s % 60; return m ? m + ' min ' + r + ' sec' : r + ' sec'; }
+  function clock(s){ return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  function count(v, d, max){ return Math.max(1, Math.min(max, parseInt(v, 10) || d)); }
+  function plural(n, w){ return n + ' ' + w + (n === 1 ? '' : (/s$/.test(w) ? 'es' : 's')); }
+
+  var name = '';
+  var S = null, ticker = null;
+
+  function fresh(){
+    S = {screen:'start', li:0, t0:0, secs:0, lock:false, result:null, msg:'', fb0:null};
+    S.seq = LEVELS.indexOf('seq') >= 0 ? {bank:shuffle(STEPS.map(function(_, i){ return i; })), next:0, misses:0, hints:0, shown:0, hint:0, fb:null, wrong:null, glow:[],
+      per:STEPS.map(function(){ return {m:0, h:0, s:0}; })} : null;
+    S.safe = LEVELS.indexOf('safe') >= 0 ? {i:0, misses:0, fb:null, pop:true,
+      items:shuffle(SAFE).slice(0, count(CFG.safeCount, 8, 30)).map(function(it){ return {it:it, hints:0, hint:0, shown:false, done:false, picked:null, ok:false, glow:null}; })} : null;
+    if (LEVELS.indexOf('tool') >= 0) {
+      var k = Math.max(2, Math.min(TOOLS.length, parseInt(CFG.choices, 10) || 3));
+      S.tool = {i:0, misses:0, fb:null, pop:true,
+        rounds:shuffle(TASKS).slice(0, count(CFG.taskCount, 6, 30)).map(function(t){
+          var others = shuffle(TOOLS.filter(function(x){ return x.id !== t.tool; })).slice(0, k - 1).map(function(x){ return x.id; });
+          return {task:t, choices:shuffle([t.tool].concat(others)), tries:0, hints:0, hint:0, shown:false, done:false, out:{}, wrong:null, glow:null};
+        })};
+    } else S.tool = null;
+    S.mc = LEVELS.indexOf('mc') >= 0 ? {i:0, misses:0, fb:null, pop:true,
+      rounds:shuffle(MCQ).slice(0, count(CFG.mcCount, 8, 40)).map(function(q){
+        var idx = q.opts.map(function(_, i){ return i; });
+        return {q:q, order:CFG.shuffleOpts ? shuffle(idx) : idx, tries:0, hints:0, hint:0, shown:false, done:false, out:{}, wrong:null, glow:null};
+      })} : null;
+    S.tf = LEVELS.indexOf('tf') >= 0 ? {i:0, misses:0, fb:null, pop:true,
+      items:shuffle(TF).slice(0, count(CFG.tfCount, 8, 40)).map(function(it){ return {it:it, hints:0, hint:0, shown:false, done:false, picked:null, ok:false, glow:null}; })} : null;
+  }
+
+  function startTimer(){
+    clearInterval(ticker);
+    S.t0 = Date.now(); S.secs = 0;
+    ticker = setInterval(function(){
+      S.secs = Math.floor((Date.now() - S.t0) / 1000);
+      var el = document.getElementById('bdTimer');
+      if (el) el.textContent = '⏱ ' + clock(S.secs);
+    }, 1000);
+  }
+
+  /* ---------- render ---------- */
+  function render(focusSel){
+    var ae = document.activeElement;
+    var prevK = ae && ae.getAttribute ? ae.getAttribute('data-k') : null;
+    root.innerHTML = '';
+    root.className = 'bd size-' + (CFG.size || 'large') + (F ? '' : ' adult');
+    var wrap = h('div', {class:'wrap'});
+    root.appendChild(wrap);
+    wrap.appendChild(h('div', {class:'top'},
+      h('h1', null, F ? h('span', {class:'he', 'aria-hidden':'true'}, '🛍️') : null, CFG.title),
+      (CFG.showTimer && S.screen !== 'start' && S.screen !== 'finish') ? h('span', {class:'timer', id:'bdTimer'}, '⏱ ' + clock(S.secs)) : null));
+    if (S.screen === 'start') viewStart(wrap);
+    else if (S.screen === 'seq') viewSeq(wrap);
+    else if (S.screen === 'safe') viewSafe(wrap);
+    else if (S.screen === 'tool') viewTool(wrap);
+    else if (S.screen === 'mc') viewMc(wrap);
+    else if (S.screen === 'tf') viewTf(wrap);
+    else if (S.screen === 'between') viewBetween(wrap);
+    else viewFinish(wrap);
+    var t = focusSel ? root.querySelector(focusSel) : (prevK ? root.querySelector('[data-k="' + prevK + '"]') : null);
+    if (t && t.disabled) t = root.querySelector('.pcard:not(:disabled), .opt:not(:disabled), .ynbtn:not(:disabled), [data-k="next"]');
+    if (!t && (focusSel || prevK)) t = root.querySelector('h2');
+    if (t) { try { t.focus({preventScroll: !focusSel}); } catch (e) { t.focus(); } }
+  }
+
+  function levelBase(kind){
+    return kind === 'seq' ? SEQNAME : kind === 'safe' ? YES + ' or ' + lc(NO) + '?' : kind === 'tool' ? 'Pick the right sales tool' : kind === 'mc' ? 'Multiple choice' : 'True or false';
+  }
+  function levelTitle(kind){
+    var n = LEVELS.indexOf(kind) + 1, of = LEVELS.length;
+    return (of > 1 ? 'Level ' + n + ' of ' + of + ': ' : '') + levelBase(kind);
+  }
+  function fbBox(fb){
+    if (!fb) return null;
+    var icon = fb.kind === 'good' ? (F ? '⭐' : '✓') : fb.kind === 'bad' ? '✗' : (F ? '💡' : 'ℹ');
+    return h('div', {class:'fb ' + fb.kind}, h('span', {'aria-hidden':'true'}, icon), h('span', {class:'t'}, fb.text), sayBtn(fb.text, 'Read this aloud'));
+  }
+  function fbOrSpace(fb){ return fbBox(fb) || h('div', {class:'fb info', style:'visibility:hidden', 'aria-hidden':'true'}, ' '); }
+  function dots(total, done, cur){
+    var d = h('span', {class:'dots', 'aria-hidden':'true'});
+    for (var i = 0; i < total; i++) d.appendChild(h('i', {class:(i < done ? 'on' : '') + (i === cur ? ' cur' : '')}));
+    return d;
+  }
+  function head(kind, dir){
+    return h('div', {class:'hrow'}, h('h2', {tabindex:'-1'}, levelTitle(kind)), sayBtn(dir, 'Read the directions aloud'));
+  }
+
+  var DIR_SEQ = 'Put the steps in order. Tap the step that comes first. Then tap the step that comes next, until all the steps are done.';
+  var DIR_SAFE = (CFG.safeQ ? CFG.safeQ + ' ' : '') + 'Look at the picture. Then tap ' + YES + ' or ' + NO + '.';
+  var DIR_TOOL = 'Read the job. Tap the thing you use to do that job.';
+  var DIR_MC = 'Read each question. Tap the best answer. If you are wrong, that answer is crossed out and you can try again.';
+  var DIR_TF = 'Read each sentence. Tap True if it is right. Tap False if it is wrong.';
+  function dirOf(kind){ return kind === 'seq' ? DIR_SEQ : kind === 'safe' ? DIR_SAFE : kind === 'tool' ? DIR_TOOL : kind === 'mc' ? DIR_MC : DIR_TF; }
+
+  /* ---------- start ---------- */
+  function viewStart(wrap){
+    var lines = LEVELS.map(function(k){
+      if (k === 'seq') return SEQNAME + ': put ' + STEPS.length + ' steps in order.';
+      if (k === 'safe') return 'Look at ' + plural(S.safe.items.length, 'picture') + '. Tap ' + YES + ' or ' + NO + '.';
+      if (k === 'tool') return 'Pick the right sales tool for ' + plural(S.tool.rounds.length, 'job') + '.';
+      if (k === 'mc') return 'Answer ' + plural(S.mc.rounds.length, 'multiple choice question') + '.';
+      return 'Decide if ' + plural(S.tf.items.length, 'sentence') + ' are true or false.';
+    });
+    var intro = (CFG.instructions ? CFG.instructions + ' ' : '') + lines.map(function(l, i){ return (LEVELS.length > 1 ? 'Level ' + (i + 1) + '. ' : '') + l; }).join(' ');
+    wrap.appendChild(h('section', {class:'panel'},
+      h('div', {class:'hrow'}, h('h2', {tabindex:'-1'}, F ? 'Welcome! 👋' : 'Welcome'), sayBtn(intro, 'Read the directions aloud')),
+      CFG.instructions ? h('p', null, CFG.instructions) : null,
+      h(LEVELS.length > 1 ? 'ol' : 'ul', {class:'levels'}, lines.map(function(l){ return h('li', null, l); })),
+      h('div', {class:'namefld'},
+        h('label', {for:'bdName'}, 'Your name'),
+        h('input', {id:'bdName', type:'text', 'data-k':'name', autocomplete:'name', value:name, oninput:function(e){ name = e.target.value; }}),
+        sayBtn('Type your name.', 'Read aloud: type your name')),
+      fbBox(S.fb0),
+      h('div', {class:'acts'}, h('button', {type:'button', class:'bigbtn', 'data-k':'start', onclick:begin}, F ? '▶ Start' : 'Start'))));
+  }
+  function begin(){
+    if (!name.trim()) {
+      S.fb0 = {kind:'info', text:'Please type your name first.'};
+      tell(S.fb0.text);
+      render('#bdName');
+      return;
+    }
+    S.fb0 = null;
+    startTimer();
+    S.li = 0;
+    goLevel();
+  }
+  function goLevel(){
+    var kind = LEVELS[S.li];
+    S.screen = kind;
+    render('h2');
+    var extra = '';
+    if (kind === 'safe') extra = ' Picture 1: ' + S.safe.items[0].it.label + '.';
+    if (kind === 'tool') extra = ' Job 1: ' + S.tool.rounds[0].task.label + '.';
+    if (kind === 'mc') extra = ' Question 1: ' + S.mc.rounds[0].q.q;
+    if (kind === 'tf') extra = ' Sentence 1: ' + S.tf.items[0].it.q;
+    if (auto) speak(levelTitle(kind) + '. ' + dirOf(kind) + extra);
+  }
+  function levelDone(){
+    S.li++;
+    if (S.li >= LEVELS.length) { finish(); return; }
+    S.screen = 'between';
+    render('h2');
+    tell((F ? 'Great work! ' : '') + 'Level ' + S.li + ' is done. Next: ' + levelTitle(LEVELS[S.li]) + '.');
+  }
+  function viewBetween(wrap){
+    var prev = LEVELS[S.li - 1];
+    var txt = prev === 'seq' ? 'You put all ' + STEPS.length + ' steps in order.'
+      : prev === 'safe' ? 'You looked at ' + plural(S.safe.items.length, 'picture') + '.'
+      : prev === 'tool' ? 'You picked sales tools for ' + plural(S.tool.rounds.length, 'job') + '.'
+      : prev === 'mc' ? 'You answered ' + plural(S.mc.rounds.length, 'question') + '.'
+      : 'You checked ' + plural(S.tf.items.length, 'sentence') + '.';
+    wrap.appendChild(h('section', {class:'panel result'},
+      h('h2', {tabindex:'-1'}, (F ? '🎉 ' : '✓ ') + 'Level ' + S.li + ' done!'),
+      h('p', null, txt), h('p', null, 'Next: ' + levelTitle(LEVELS[S.li])),
+      h('div', {class:'acts', style:'justify-content:center'}, h('button', {type:'button', class:'bigbtn', 'data-k':'go', onclick:goLevel}, 'Go to Level ' + (S.li + 1) + ' ▶'))));
+  }
+
+  /* ---------- level 1: steps in order ---------- */
+  function viewSeq(wrap){
+    var st = S.seq, N = STEPS.length;
+    var panel = h('section', {class:'panel'},
+      head('seq', DIR_SEQ),
+      h('p', {class:'note'}, st.next >= N ? 'All the steps are in order.' : st.next === 0 ? 'What do you do first? Tap that step.' : 'What do you do next? Tap that step.'),
+      h('div', {class:'prog'}, dots(N, st.next, st.next), h('span', null, '✓ ' + st.next + ' of ' + N + ' steps in order')));
+    var slots = h('div', {class:'seqslots', role:'list', 'aria-label':'Steps in order'});
+    STEPS.forEach(function(s, i){
+      var done = i < st.next, cur = i === st.next;
+      slots.appendChild(h('div', {class:'sslot' + (done ? ' done' : '') + (cur ? ' cur' : ''), role:'listitem'},
+        h('span', {class:'n', 'aria-hidden':'true'}, String(i + 1)),
+        done ? img(s) : h('span', {class:'q', 'aria-hidden':'true'}, cur ? '?' : ''),
+        done ? h('span', {class:'lb'}, s.label) : null,
+        h('span', {class:'bd-sr'}, 'Step ' + (i + 1) + ': ' + (done ? s.label : cur ? 'next' : 'empty'))));
+    });
+    panel.appendChild(slots);
+    panel.appendChild(fbOrSpace(st.fb));
+    panel.appendChild(h('div', {class:'acts'},
+      sayBtn(function(){ return st.next === 0 ? 'What do you do first?' : 'What do you do after: ' + STEPS[st.next - 1].label + '?'; }, 'Read the question aloud'),
+      CFG.hints ? h('button', {type:'button', class:'tbtn', 'data-k':'hint', onclick:seqHint, disabled:S.lock || st.next >= N || null}, '💡 Hint') : null,
+      CFG.showAnswer ? h('button', {type:'button', class:'tbtn', 'data-k':'show', onclick:seqShow, disabled:S.lock || st.next >= N || null}, '👀 Show me') : null));
+    var left = st.bank.filter(function(i){ return i >= st.next; });
+    if (left.length) {
+      panel.appendChild(h('h3', null, F ? '🃏 Steps to put in order' : 'Steps to put in order'));
+      var g = h('div', {class:'cards', role:'group', 'aria-label':'Steps to put in order'});
+      left.forEach(function(i){
+        var s = STEPS[i];
+        var cls = 'pcard' + (st.glow.indexOf(i) >= 0 ? ' glow' : '') + (st.wrong === i ? ' nope' : '');
+        g.appendChild(h('div', {class:'cardwrap'},
+          h('button', {type:'button', class:cls, 'data-k':'card-' + i, disabled:S.lock || null, 'aria-label':'Step: ' + s.label, onclick:function(){ seqTap(i); }},
+            img(s, CFG.stepWords === 'pic' ? s.label : ''), CFG.stepWords === 'pic' ? null : h('span', {class:'lb'}, s.label)),
+          sayBtn(s.label, 'Hear this step', 'mini')));
+      });
+      panel.appendChild(g);
+    }
+    wrap.appendChild(panel);
+  }
+  function seqTap(i){
+    var st = S.seq, N = STEPS.length;
+    if (S.lock || i < st.next) return;
+    if (i === st.next) {
+      st.next++; st.wrong = null; st.glow = []; st.hint = 0;
+      st.fb = {kind:'good', text:(F ? 'Yes! ' : 'Correct. ') + 'Step ' + st.next + ': ' + STEPS[i].label + '.'};
+      tell(st.fb.text);
+      if (st.next >= N) {
+        S.lock = true; render();
+        setTimeout(function(){ S.lock = false; levelDone(); }, 1400);
+      } else render('.pcard:not(:disabled)');
+    } else {
+      st.misses++; st.per[st.next].m++; st.wrong = i;
+      var ask = st.next === 0 ? 'What do you do first?' : 'What do you do right after "' + STEPS[st.next - 1].label + '"?';
+      var extra = (CFG.hints && st.per[st.next].m >= 2) ? ' Tap Hint for help.' : '';
+      st.fb = {kind:'bad', text:'Not yet. "' + STEPS[i].label + '" comes later. ' + ask + extra};
+      tell(st.fb.text);
+      render();
+    }
+  }
+  function seqHint(){
+    var st = S.seq;
+    if (S.lock || st.next >= STEPS.length) return;
+    st.hints++; st.per[st.next].h++; st.wrong = null;
+    var others = st.bank.filter(function(i){ return i > st.next; });
+    if (st.hint === 0 && others.length) {
+      st.hint = 1;
+      st.glow = shuffle([st.next, others[Math.floor(Math.random() * others.length)]]);
+      st.fb = {kind:'info', text:'Hint: It is one of the two glowing steps.'};
+    } else {
+      st.hint = 2; st.glow = [st.next];
+      st.fb = {kind:'info', text:'Hint: Tap the glowing step: "' + STEPS[st.next].label + '".'};
+    }
+    tell(st.fb.text);
+    render();
+  }
+  function seqShow(){
+    var st = S.seq, N = STEPS.length;
+    if (S.lock || st.next >= N) return;
+    st.shown++; st.misses++; st.per[st.next].s++;
+    var s = STEPS[st.next];
+    st.next++; st.wrong = null; st.glow = []; st.hint = 0;
+    st.fb = {kind:'info', text:'Step ' + st.next + ' is: ' + s.label + '.'};
+    tell(st.fb.text);
+    if (st.next >= N) { S.lock = true; render(); setTimeout(function(){ S.lock = false; levelDone(); }, 1800); }
+    else render();
+  }
+
+  /* ---------- level 2: safe or not safe ---------- */
+  function ansName(v){ return v === 'yes' ? YES : NO; }
+  function viewSafe(wrap){
+    var sf = S.safe, r = sf.items[sf.i], it = r.it, last = sf.i >= sf.items.length - 1;
+    var panel = h('section', {class:'panel'},
+      head('safe', DIR_SAFE),
+      h('p', {class:'note'}, 'Look at the picture. Tap ' + YES + ' or ' + NO + '.'),
+      h('div', {class:'prog'}, dots(sf.items.length, sf.i + (r.done ? 1 : 0), sf.i), h('span', null, 'Picture ' + (sf.i + 1) + ' of ' + sf.items.length)));
+    panel.appendChild(h('div', {class:'scene' + (sf.pop ? ' pop' : ''), tabindex:'-1', 'data-k':'scene'},
+      img(it, it.label),
+      h('div', {class:'cap'}, h('span', null, it.label), sayBtn(it.label + '. ' + (CFG.safeQ || ''), 'Hear this picture'))));
+    sf.pop = false;
+    if (CFG.safeQ) panel.appendChild(h('p', {class:'ask'}, CFG.safeQ));
+    var yn = h('div', {class:'yn', role:'group', 'aria-label':'Your answer'});
+    ['yes', 'no'].forEach(function(v){
+      var isAns = v === r.it.ans, wrongPick = r.done && r.picked === v && !isAns;
+      var cls = 'ynbtn ' + v + (r.picked === v && isAns ? ' picked' : '') + (wrongPick ? ' wrongpick' : '') + (r.glow === v ? ' glow' : '');
+      var tag = r.done ? (isAns ? 'Right answer' : wrongPick ? 'Your answer' : null) : null;
+      yn.appendChild(h('button', {type:'button', class:cls, 'data-k':'ans-' + v, disabled:r.done || null, 'aria-pressed':r.picked === v ? 'true' : 'false', onclick:function(){ safeAnswer(v); }},
+        h('span', {class:'ic', 'aria-hidden':'true'}, v === 'yes' ? '✓' : '✗'), h('span', null, ansName(v)), tag ? h('span', {class:'tag'}, tag) : null));
+    });
+    panel.appendChild(yn);
+    panel.appendChild(fbOrSpace(sf.fb));
+    var acts = h('div', {class:'acts'});
+    if (r.done) acts.appendChild(h('button', {type:'button', class:'bigbtn', 'data-k':'next', onclick:safeNext}, last ? (LEVELS[S.li + 1] ? 'Next level ▶' : 'See my results ▶') : 'Next picture ▶'));
+    else {
+      if (CFG.hints) acts.appendChild(h('button', {type:'button', class:'tbtn', 'data-k':'hint', onclick:safeHint}, '💡 Hint'));
+      if (CFG.showAnswer) acts.appendChild(h('button', {type:'button', class:'tbtn', 'data-k':'show', onclick:safeShow}, '👀 Show me'));
+    }
+    panel.appendChild(acts);
+    wrap.appendChild(panel);
+  }
+  function safeAnswer(v){
+    var sf = S.safe, r = sf.items[sf.i];
+    if (r.done) return;
+    r.done = true; r.picked = v; r.ok = v === r.it.ans; r.glow = null;
+    var why = r.it.why ? ' ' + r.it.why : '';
+    if (r.ok) sf.fb = {kind:'good', text:(F ? 'Yes! ' : 'Correct. ') + 'This is ' + lc(ansName(r.it.ans)) + '.' + why};
+    else { sf.misses++; r.glow = r.it.ans; sf.fb = {kind:'bad', text:'Not this time. This one is ' + lc(ansName(r.it.ans)) + '.' + why}; }
+    tell(sf.fb.text);
+    render('[data-k="next"]');
+  }
+  function safeHint(){
+    var sf = S.safe, r = sf.items[sf.i];
+    if (r.done) return;
+    r.hints++;
+    if (r.hint === 0 && CFG.safeHint) { r.hint = 1; sf.fb = {kind:'info', text:'Hint: ' + CFG.safeHint}; }
+    else { r.hint = 2; r.glow = r.it.ans; sf.fb = {kind:'info', text:'Hint: Tap the glowing answer.'}; }
+    tell(sf.fb.text);
+    render();
+  }
+  function safeShow(){
+    var sf = S.safe, r = sf.items[sf.i];
+    if (r.done) return;
+    r.shown = true; r.done = true; r.ok = false; r.glow = r.it.ans; sf.misses++;
+    sf.fb = {kind:'info', text:'The answer is ' + ansName(r.it.ans) + '.' + (r.it.why ? ' ' + r.it.why : '')};
+    tell(sf.fb.text);
+    render('[data-k="next"]');
+  }
+  function safeNext(){
+    var sf = S.safe;
+    sf.fb = null;
+    if (sf.i >= sf.items.length - 1) { levelDone(); return; }
+    sf.i++; sf.pop = true;
+    render('[data-k="scene"]');
+    tell('Picture ' + (sf.i + 1) + '. ' + sf.items[sf.i].it.label + '.');
+  }
+
+  /* ---------- level 3: pick the right sales tool ---------- */
+  function viewTool(wrap){
+    var tl = S.tool, r = tl.rounds[tl.i], t = r.task, last = tl.i >= tl.rounds.length - 1;
+    var panel = h('section', {class:'panel'},
+      head('tool', DIR_TOOL),
+      h('p', {class:'note'}, 'Read the job. Tap what you use to do it.'),
+      h('div', {class:'prog'}, dots(tl.rounds.length, tl.i + (r.done ? 1 : 0), tl.i), h('span', null, 'Job ' + (tl.i + 1) + ' of ' + tl.rounds.length)));
+    panel.appendChild(h('div', {class:'scene' + (tl.pop ? ' pop' : ''), tabindex:'-1', 'data-k':'scene'},
+      img(t, t.label),
+      h('div', {class:'cap'}, h('span', null, (F ? '🛍️ ' : '') + 'Job: ' + t.label), sayBtn('Your job: ' + t.label + '. What do you use?', 'Hear the job'))));
+    tl.pop = false;
+    panel.appendChild(h('p', {class:'ask'}, 'What do you use?'));
+    var g = h('div', {class:'cards', role:'group', 'aria-label':'Sales tools'});
+    r.choices.forEach(function(id){
+      var x = toolById[id], out = !!r.out[id], right = r.done && id === t.tool;
+      var cls = 'pcard' + (out ? ' out' : '') + (r.wrong === id ? ' nope' : '') + (r.glow === id ? ' glow' : '') + (right ? ' right' : '');
+      g.appendChild(h('div', {class:'cardwrap'},
+        h('button', {type:'button', class:cls, 'data-k':'tool-' + id, disabled:r.done || out || null,
+          'aria-label':x.label + (out ? ', not this one' : right ? ', correct' : ''), onclick:function(){ toolPick(id); }},
+          out ? h('span', {class:'badge', 'aria-hidden':'true'}, '✗') : right ? h('span', {class:'badge', 'aria-hidden':'true'}, '✓') : null,
+          img(x), h('span', {class:'lb'}, x.label)),
+        sayBtn(x.label, 'Hear: ' + x.label, 'mini')));
+    });
+    panel.appendChild(g);
+    panel.appendChild(fbOrSpace(tl.fb));
+    var acts = h('div', {class:'acts'});
+    if (r.done) acts.appendChild(h('button', {type:'button', class:'bigbtn', 'data-k':'next', onclick:toolNext}, last ? (LEVELS[S.li + 1] ? 'Next level ▶' : 'See my results ▶') : 'Next job ▶'));
+    else {
+      if (CFG.hints) acts.appendChild(h('button', {type:'button', class:'tbtn', 'data-k':'hint', onclick:toolHint}, '💡 Hint'));
+      if (CFG.showAnswer) acts.appendChild(h('button', {type:'button', class:'tbtn', 'data-k':'show', onclick:toolShow}, '👀 Show me'));
+    }
+    panel.appendChild(acts);
+    wrap.appendChild(panel);
+  }
+  function curTool(){ return S.tool.rounds[S.tool.i]; }
+  function toolPick(id){
+    var tl = S.tool, r = curTool(), t = r.task, x = toolById[id];
+    if (r.done || r.out[id]) return;
+    r.tries++; r.glow = null;
+    if (id === t.tool) {
+      r.done = true; r.wrong = null;
+      tl.fb = {kind:'good', text:(F ? 'Yes! ' : 'Correct. ') + 'Use the ' + lc(x.label) + ' to ' + lc(t.label) + '.'};
+      tell(tl.fb.text);
+      render('[data-k="next"]');
+    } else {
+      tl.misses++; r.out[id] = true; r.wrong = id;
+      var extra = (CFG.hints && r.tries >= 2) ? ' Tap Hint for help.' : '';
+      tl.fb = {kind:'bad', text:'Not the ' + lc(x.label) + '. That is not what you use to ' + lc(t.label) + '. Try again.' + extra};
+      tell(tl.fb.text);
+      render('.pcard:not(:disabled)');
+    }
+  }
+  function toolHint(){
+    var tl = S.tool, r = curTool(), ans = r.task.tool;
+    if (r.done) return;
+    r.hints++; r.wrong = null;
+    var wrongLeft = r.choices.filter(function(id){ return id !== ans && !r.out[id]; });
+    if (r.hint === 0 && wrongLeft.length >= 2) {
+      r.hint = 1;
+      var x = wrongLeft[Math.floor(Math.random() * wrongLeft.length)];
+      r.out[x] = true;
+      tl.fb = {kind:'info', text:'Hint: It is not the ' + lc(toolById[x].label) + '. That one is crossed out now.'};
+    } else {
+      r.hint = 2; r.glow = ans;
+      tl.fb = {kind:'info', text:'Hint: Tap the glowing one.'};
+    }
+    tell(tl.fb.text);
+    render();
+  }
+  function toolShow(){
+    var tl = S.tool, r = curTool();
+    if (r.done) return;
+    r.shown = true; r.done = true; r.glow = r.task.tool; tl.misses++;
+    tl.fb = {kind:'info', text:'You use the ' + lc(toolById[r.task.tool].label) + ' to ' + lc(r.task.label) + '.'};
+    tell(tl.fb.text);
+    render('[data-k="next"]');
+  }
+  function toolNext(){
+    var tl = S.tool;
+    tl.fb = null;
+    if (tl.i >= tl.rounds.length - 1) { levelDone(); return; }
+    tl.i++; tl.pop = true;
+    render('[data-k="scene"]');
+    tell('Job ' + (tl.i + 1) + '. ' + curTool().task.label + '. What do you use?');
+  }
+
+  /* ---------- level 4: multiple choice ---------- */
+  var LETTERS = 'ABCD';
+  function curMc(){ return S.mc.rounds[S.mc.i]; }
+  function mcSay(r){
+    return r.q.q + ' ' + r.order.map(function(oi, n){ return LETTERS.charAt(n) + '. ' + r.q.opts[oi].t + '.'; }).join(' ');
+  }
+  function viewMc(wrap){
+    var mc = S.mc, r = curMc(), q = r.q, last = mc.i >= mc.rounds.length - 1;
+    var panel = h('section', {class:'panel'},
+      head('mc', DIR_MC),
+      h('p', {class:'note'}, 'Read the question. Tap the best answer.'),
+      h('div', {class:'prog'}, dots(mc.rounds.length, mc.i + (r.done ? 1 : 0), mc.i), h('span', null, 'Question ' + (mc.i + 1) + ' of ' + mc.rounds.length)));
+    panel.appendChild(h('div', {class:'qcard' + (mc.pop ? ' pop' : ''), tabindex:'-1', 'data-k':'scene'},
+      q.src ? img(q, '') : null,
+      h('p', {class:'qtext'}, h('span', null, q.q), sayBtn(function(){ return mcSay(r); }, 'Hear the question and answers'))));
+    mc.pop = false;
+    var box = h('div', {class:'opts', role:'group', 'aria-label':'Answers'});
+    r.order.forEach(function(oi, n){
+      var o = q.opts[oi], out = !!r.out[oi], right = r.done && o.ok;
+      var cls = 'opt' + (out ? ' out' : '') + (r.wrong === oi ? ' nope' : '') + (r.glow === oi ? ' glow' : '') + (right ? ' right' : '');
+      box.appendChild(h('div', {class:'optrow'},
+        h('button', {type:'button', class:cls, 'data-k':'opt-' + oi, disabled:r.done || out || null,
+          'aria-label':LETTERS.charAt(n) + ': ' + o.t + (out ? ', not this one' : right ? ', correct' : ''), onclick:function(){ mcPick(oi); }},
+          h('span', {class:'let', 'aria-hidden':'true'}, LETTERS.charAt(n)), h('span', {class:'ot'}, o.t),
+          out ? h('span', {class:'mark', 'aria-hidden':'true'}, '✗') : right ? h('span', {class:'mark', 'aria-hidden':'true'}, '✓') : null),
+        sayBtn(LETTERS.charAt(n) + '. ' + o.t, 'Hear answer ' + LETTERS.charAt(n))));
+    });
+    panel.appendChild(box);
+    panel.appendChild(fbOrSpace(mc.fb));
+    var acts = h('div', {class:'acts'});
+    if (r.done) acts.appendChild(h('button', {type:'button', class:'bigbtn', 'data-k':'next', onclick:mcNext}, last ? (LEVELS[S.li + 1] ? 'Next level ▶' : 'See my results ▶') : 'Next question ▶'));
+    else {
+      if (CFG.hints) acts.appendChild(h('button', {type:'button', class:'tbtn', 'data-k':'hint', onclick:mcHint}, '💡 Hint'));
+      if (CFG.showAnswer) acts.appendChild(h('button', {type:'button', class:'tbtn', 'data-k':'show', onclick:mcShow}, '👀 Show me'));
+    }
+    panel.appendChild(acts);
+    wrap.appendChild(panel);
+  }
+  function rightText(q){ for (var i = 0; i < q.opts.length; i++) if (q.opts[i].ok) return q.opts[i].t; return ''; }
+  function mcPick(oi){
+    var mc = S.mc, r = curMc(), o = r.q.opts[oi];
+    if (r.done || r.out[oi]) return;
+    r.tries++; r.glow = null;
+    if (o.ok) {
+      r.done = true; r.wrong = null;
+      mc.fb = {kind:'good', text:(F ? 'Yes! ' : 'Correct. ') + (r.q.why || 'The answer is: ' + o.t + '.')};
+      tell(mc.fb.text);
+      render('[data-k="next"]');
+    } else {
+      mc.misses++; r.out[oi] = true; r.wrong = oi;
+      var extra = (CFG.hints && r.tries >= 2) ? ' Tap Hint for help.' : '';
+      mc.fb = {kind:'bad', text:'"' + o.t + '" is not the best answer. Read the question again and try another answer.' + extra};
+      tell(mc.fb.text);
+      render('.opt:not(:disabled)');
+    }
+  }
+  function mcHint(){
+    var mc = S.mc, r = curMc();
+    if (r.done) return;
+    r.hints++; r.wrong = null;
+    var wrongLeft = r.order.filter(function(oi){ return !r.q.opts[oi].ok && !r.out[oi]; });
+    var rightIdx = r.order.filter(function(oi){ return r.q.opts[oi].ok; })[0];
+    if (r.hint === 0 && wrongLeft.length >= 2) {
+      r.hint = 1;
+      var x = wrongLeft[Math.floor(Math.random() * wrongLeft.length)];
+      r.out[x] = true;
+      mc.fb = {kind:'info', text:'Hint: It is not "' + r.q.opts[x].t + '". That answer is crossed out now.'};
+    } else {
+      r.hint = 2; r.glow = rightIdx;
+      mc.fb = {kind:'info', text:'Hint: Tap the glowing answer.'};
+    }
+    tell(mc.fb.text);
+    render();
+  }
+  function mcShow(){
+    var mc = S.mc, r = curMc();
+    if (r.done) return;
+    r.shown = true; r.done = true; mc.misses++;
+    mc.fb = {kind:'info', text:'The answer is: ' + rightText(r.q) + '.' + (r.q.why ? ' ' + r.q.why : '')};
+    tell(mc.fb.text);
+    render('[data-k="next"]');
+  }
+  function mcNext(){
+    var mc = S.mc;
+    mc.fb = null;
+    if (mc.i >= mc.rounds.length - 1) { levelDone(); return; }
+    mc.i++; mc.pop = true;
+    render('[data-k="scene"]');
+    tell('Question ' + (mc.i + 1) + '. ' + curMc().q.q);
+  }
+
+  /* ---------- level 5: true or false ---------- */
+  function tfName(v){ return v === 'true' ? 'True' : 'False'; }
+  function viewTf(wrap){
+    var tf = S.tf, r = tf.items[tf.i], it = r.it, last = tf.i >= tf.items.length - 1;
+    var panel = h('section', {class:'panel'},
+      head('tf', DIR_TF),
+      h('p', {class:'note'}, 'Read the sentence. Is it true or false?'),
+      h('div', {class:'prog'}, dots(tf.items.length, tf.i + (r.done ? 1 : 0), tf.i), h('span', null, 'Sentence ' + (tf.i + 1) + ' of ' + tf.items.length)));
+    panel.appendChild(h('div', {class:'qcard' + (tf.pop ? ' pop' : ''), tabindex:'-1', 'data-k':'scene'},
+      it.src ? img(it, '') : null,
+      h('p', {class:'qtext'}, h('span', null, it.q), sayBtn(it.q + ' True or false?', 'Hear the sentence'))));
+    tf.pop = false;
+    var yn = h('div', {class:'yn', role:'group', 'aria-label':'Your answer'});
+    ['true', 'false'].forEach(function(v){
+      var isAns = v === it.ans, wrongPick = r.done && r.picked === v && !isAns;
+      var cls = 'ynbtn ' + (v === 'true' ? 'yes' : 'no') + (r.picked === v && isAns ? ' picked' : '') + (wrongPick ? ' wrongpick' : '') + (r.glow === v ? ' glow' : '');
+      var tag = r.done ? (isAns ? 'Right answer' : wrongPick ? 'Your answer' : null) : null;
+      yn.appendChild(h('button', {type:'button', class:cls, 'data-k':'tf-' + v, disabled:r.done || null, 'aria-pressed':r.picked === v ? 'true' : 'false', onclick:function(){ tfAnswer(v); }},
+        h('span', {class:'ic', 'aria-hidden':'true'}, v === 'true' ? '✓' : '✗'), h('span', null, tfName(v)), tag ? h('span', {class:'tag'}, tag) : null));
+    });
+    panel.appendChild(yn);
+    panel.appendChild(fbOrSpace(tf.fb));
+    var acts = h('div', {class:'acts'});
+    if (r.done) acts.appendChild(h('button', {type:'button', class:'bigbtn', 'data-k':'next', onclick:tfNext}, last ? (LEVELS[S.li + 1] ? 'Next level ▶' : 'See my results ▶') : 'Next sentence ▶'));
+    else {
+      if (CFG.hints) acts.appendChild(h('button', {type:'button', class:'tbtn', 'data-k':'hint', onclick:tfHint}, '💡 Hint'));
+      if (CFG.showAnswer) acts.appendChild(h('button', {type:'button', class:'tbtn', 'data-k':'show', onclick:tfShow}, '👀 Show me'));
+    }
+    panel.appendChild(acts);
+    wrap.appendChild(panel);
+  }
+  function tfAnswer(v){
+    var tf = S.tf, r = tf.items[tf.i];
+    if (r.done) return;
+    r.done = true; r.picked = v; r.ok = v === r.it.ans; r.glow = null;
+    var why = r.it.why ? ' ' + r.it.why : '';
+    if (r.ok) tf.fb = {kind:'good', text:(F ? 'Yes! ' : 'Correct. ') + 'This is ' + lc(tfName(r.it.ans)) + '.' + why};
+    else { tf.misses++; r.glow = r.it.ans; tf.fb = {kind:'bad', text:'Not this time. This sentence is ' + lc(tfName(r.it.ans)) + '.' + why}; }
+    tell(tf.fb.text);
+    render('[data-k="next"]');
+  }
+  function tfHint(){
+    var tf = S.tf, r = tf.items[tf.i];
+    if (r.done) return;
+    r.hints++;
+    if (r.hint === 0) { r.hint = 1; tf.fb = {kind:'info', text:'Hint: Read every word slowly. Words like "always", "never" and "only" can make a sentence false.'}; }
+    else { r.hint = 2; r.glow = r.it.ans; tf.fb = {kind:'info', text:'Hint: Tap the glowing answer.'}; }
+    tell(tf.fb.text);
+    render();
+  }
+  function tfShow(){
+    var tf = S.tf, r = tf.items[tf.i];
+    if (r.done) return;
+    r.shown = true; r.done = true; r.ok = false; r.glow = r.it.ans; tf.misses++;
+    tf.fb = {kind:'info', text:'The answer is ' + tfName(r.it.ans) + '.' + (r.it.why ? ' ' + r.it.why : '')};
+    tell(tf.fb.text);
+    render('[data-k="next"]');
+  }
+  function tfNext(){
+    var tf = S.tf;
+    tf.fb = null;
+    if (tf.i >= tf.items.length - 1) { levelDone(); return; }
+    tf.i++; tf.pop = true;
+    render('[data-k="scene"]');
+    tell('Sentence ' + (tf.i + 1) + '. ' + tf.items[tf.i].it.q + ' True or false?');
+  }
+
+  /* ---------- finish ---------- */
+  function encode(o){ return 'SAL1:' + btoa(unescape(encodeURIComponent(JSON.stringify(o)))); }
+  function finish(){
+    clearInterval(ticker);
+    S.secs = Math.max(S.secs, Math.floor((Date.now() - S.t0) / 1000));
+    var sq = S.seq, sf = S.safe, tl = S.tool, mc = S.mc, tf = S.tf;
+    var steps = (sq ? STEPS.length : 0) + (sf ? sf.items.length : 0) + (tl ? tl.rounds.length : 0) + (mc ? mc.rounds.length : 0) + (tf ? tf.items.length : 0);
+    var misses = (sq ? sq.misses : 0) + (sf ? sf.misses : 0) + (tl ? tl.misses : 0) + (mc ? mc.misses : 0) + (tf ? tf.misses : 0);
+    var acc = steps ? Math.round(steps / (steps + misses) * 100) : 0;
+    var pr = +CFG.passRate || 80;
+    var pass = acc >= pr;
+    var who = name.trim() || 'Student';
+    var when = new Date();
+    var raw = who + '|' + acc + '|' + misses + '|' + S.secs + '|' + when.toISOString() + '|SALES_SIG';
+    var hh = 0; for (var i = 0; i < raw.length; i++) hh = ((hh << 5) - hh) + raw.charCodeAt(i) | 0;
+    var proof = 'PRF-' + Math.abs(hh).toString(16).toUpperCase().padStart(8, '0') + '-' + when.getTime().toString(36).toUpperCase().slice(-4);
+    var safeRight = sf ? sf.items.filter(function(r){ return r.ok; }).length : 0;
+    var mcFirst = mc ? mc.rounds.filter(function(r){ return r.tries === 1 && !r.shown; }).length : 0;
+    var tfRight = tf ? tf.items.filter(function(r){ return r.ok; }).length : 0;
+    var toolFirst = tl ? tl.rounds.filter(function(r){ return r.tries === 1 && !r.shown; }).length : 0;
+    /* Short code: item ids only (no words), so the email link stays short. The maker fills the words back in. */
+    function pack(rows){ return rows.map(function(x){ return x.join('.'); }).join(','); }
+    var data = {v:2, n:who, a:CFG.title, at:when.toISOString(), s:S.secs, acc:acc, pr:pr, pass:pass ? 1 : 0, pc:proof};
+    if (sq) data.L1 = {m:sq.misses, h:sq.hints, sh:sq.shown, it:pack(STEPS.map(function(s, k){ var p = sq.per[k]; return [s.id, p.m, p.h, p.s]; }))};
+    if (sf) data.L2 = {m:sf.misses, r:pack(sf.items.map(function(r){ return [r.it.id, r.ok ? 1 : 0, r.hints, r.shown ? 1 : 0]; }))};
+    if (tl) data.L3 = {m:tl.misses, r:pack(tl.rounds.map(function(r){ return [r.task.id, r.tries, r.hints, r.shown ? 1 : 0]; }))};
+    if (mc) data.L4 = {m:mc.misses, r:pack(mc.rounds.map(function(r){ return [r.q.id, r.tries, r.hints, r.shown ? 1 : 0]; }))};
+    if (tf) data.L5 = {m:tf.misses, r:pack(tf.items.map(function(r){ return [r.it.id, r.ok ? 1 : 0, r.hints, r.shown ? 1 : 0]; }))};
+    var code = encode(data);
+    var L = [];
+    L.push('Sales Skills results');
+    L.push('Student: ' + who);
+    L.push('Activity: ' + CFG.title);
+    L.push('Date: ' + when.toLocaleString());
+    L.push('Time: ' + fmtTime(S.secs));
+    if (sq) {
+      L.push('Level: ' + SEQNAME + ' (steps in order): ' + STEPS.length + ' steps, ' + plural(sq.misses, 'miss') + ', ' + plural(sq.hints, 'hint') + ', ' + sq.shown + ' shown');
+      STEPS.forEach(function(s, k){ var p = sq.per[k]; L.push('   ' + (k + 1) + '. ' + s.label + ': ' + (p.s ? 'shown' : p.m ? 'right after ' + plural(p.m, 'miss') : 'right first try') + (p.h ? ', ' + plural(p.h, 'hint') : '')); });
+    }
+    if (sf) {
+      L.push('Level: ' + YES + ' or ' + NO + ': ' + safeRight + ' of ' + sf.items.length + ' right');
+      sf.items.forEach(function(r, k){ L.push('   ' + (k + 1) + '. ' + r.it.label + ' (' + ansName(r.it.ans) + '): ' + (r.shown ? 'shown' : r.ok ? 'right' : 'wrong') + (r.hints ? ', ' + plural(r.hints, 'hint') : '')); });
+    }
+    if (tl) {
+      L.push('Level: Pick the right sales tool: ' + toolFirst + ' of ' + tl.rounds.length + ' right on the first try, ' + plural(tl.misses, 'miss'));
+      tl.rounds.forEach(function(r, k){ L.push('   ' + (k + 1) + '. ' + r.task.label + ' (' + toolById[r.task.tool].label + '): ' + (r.shown ? 'shown' : r.tries === 1 ? 'right first try' : 'right after ' + r.tries + ' tries') + (r.hints ? ', ' + plural(r.hints, 'hint') : '')); });
+    }
+    if (mc) {
+      L.push('Level: Multiple choice: ' + mcFirst + ' of ' + mc.rounds.length + ' right on the first try, ' + plural(mc.misses, 'miss'));
+      mc.rounds.forEach(function(r, k){ L.push('   ' + (k + 1) + '. ' + r.q.q + ' (' + rightText(r.q) + '): ' + (r.shown ? 'shown' : r.tries === 1 ? 'right first try' : 'right after ' + r.tries + ' tries') + (r.hints ? ', ' + plural(r.hints, 'hint') : '')); });
+    }
+    if (tf) {
+      L.push('Level: True or false: ' + tfRight + ' of ' + tf.items.length + ' right');
+      tf.items.forEach(function(r, k){ L.push('   ' + (k + 1) + '. ' + r.it.q + ' (' + tfName(r.it.ans) + '): ' + (r.shown ? 'shown' : r.ok ? 'right' : 'wrong') + (r.hints ? ', ' + plural(r.hints, 'hint') : '')); });
+    }
+    L.push('Score: ' + acc + '% (pass mark ' + pr + '%): ' + (pass ? 'PASSED' : 'NEEDS MORE PRACTICE'));
+    L.push('Proof code: ' + proof);
+    L.push('');
+    L.push('Results code (staff: paste into the Results page):');
+    L.push(code);
+    /* The email gets only the summary lines (not each item), so Gmail and email apps accept the link. */
+    var M = L.filter(function(line){ return line.slice(0, 3) !== '   '; });
+    M.push('');
+    M.push('(Each item is inside the results code. Paste it into the Results page to see them.)');
+    S.result = {acc:acc, pass:pass, pr:pr, misses:misses, code:code, report:L.join('\n'), mail:M.join('\n'), who:who, proof:proof, safeRight:safeRight, toolFirst:toolFirst, mcFirst:mcFirst, tfRight:tfRight};
+    S.screen = 'finish';
+    S.msg = '';
+    if (CFG.embedded) { try { window.parent.postMessage({type:'sal-result', code:code}, '*'); } catch (e) {} }
+    render('h2');
+    var hd = F ? 'Great job! You finished.' : 'All done.';
+    if (CFG.showScore) hd += ' Your score is ' + acc + ' percent.';
+    if (auto) speak(hd + ' Now send your results to your teacher.');
+  }
+  function viewFinish(wrap){
+    var R = S.result, sq = S.seq, sf = S.safe, tl = S.tool, mc = S.mc, tf = S.tf;
+    var hd = F ? '🎉 Great job! You finished.' : 'All done';
+    var p = h('section', {class:'panel result'}, h('h2', {tabindex:'-1'}, hd, sayBtn(function(){ return hd + (CFG.showScore ? '. Your score is ' + R.acc + ' percent.' : '. Send your results to your teacher.'); }, 'Read aloud')));
+    if (CFG.showScore) {
+      p.appendChild(h('div', {class:'score'}, h('b', null, R.acc + '%'), h('span', null, 'score')));
+      p.appendChild(h('p', {class:'verdict ' + (R.pass ? 'pass' : 'fail')}, R.pass ? (F ? '⭐ You passed!' : '✓ Passed') : 'Keep practicing. The pass mark is ' + R.pr + '%.'));
+      var ul = h('ul', {class:'lines'});
+      if (sq) ul.appendChild(h('li', null, SEQNAME + ': ' + STEPS.length + ' steps in order, ' + plural(sq.misses, 'miss')));
+      if (sf) ul.appendChild(h('li', null, YES + ' or ' + lc(NO) + ': ' + R.safeRight + ' of ' + sf.items.length + ' right'));
+      if (tl) ul.appendChild(h('li', null, 'Sales tools: ' + R.toolFirst + ' of ' + tl.rounds.length + ' right on the first try'));
+      if (mc) ul.appendChild(h('li', null, 'Multiple choice: ' + R.mcFirst + ' of ' + mc.rounds.length + ' right on the first try'));
+      if (tf) ul.appendChild(h('li', null, 'True or false: ' + R.tfRight + ' of ' + tf.items.length + ' right'));
+      ul.appendChild(h('li', null, 'Time: ' + fmtTime(S.secs)));
+      p.appendChild(ul);
+    } else {
+      p.appendChild(h('p', null, 'Nice work. Send your results to your teacher.'));
+    }
+    if (CFG.embedded) p.appendChild(h('div', {class:'sent'}, '✓ These results were added to the Results page.'));
+    var box = h('div', {class:'sendbox'}, h('h3', null, 'Send your results'));
+    var acts = h('div', {class:'acts'});
+    var subj = (CFG.subject || 'Sales Skills results') + ': ' + R.who + ' (' + R.acc + '%)';
+    acts.appendChild(h('button', {type:'button', class:'bigbtn', 'data-k':'gmail', onclick:function(){
+      window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(CFG.email || '') + '&su=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(R.mail), '_blank', 'noopener');
+      setMsg('Gmail opened in a new tab. Press Send there.');
+    }}, '📧 Send with Gmail'));
+    acts.appendChild(h('button', {type:'button', class:'tbtn', 'data-k':'mail', onclick:function(){
+      window.location.href = 'mailto:' + encodeURIComponent(CFG.email || '') + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(R.mail);
+      setMsg('Your email app should open. Press Send there.');
+    }}, '✉️ Email app'));
+    acts.appendChild(h('button', {type:'button', class:'tbtn', 'data-k':'copy', onclick:copyIt}, '📋 Copy results'));
+    acts.appendChild(h('button', {type:'button', class:'tbtn', 'data-k':'save', onclick:function(){
+      var safe = R.who.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'student';
+      var a = h('a', {href:URL.createObjectURL(new Blob([R.report], {type:'text/plain'})), download:'sales-skills-results-' + safe + '-' + new Date().toISOString().slice(0, 10) + '.txt'});
+      document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+      setMsg('Results file saved. Give it to your teacher.');
+    }}, '💾 Save results file'));
+    acts.appendChild(h('button', {type:'button', class:'tbtn', 'data-k':'print', onclick:function(){ window.print(); }}, '🖨️ Print'));
+    box.appendChild(acts);
+    box.appendChild(h('p', {class:'note', style:'text-align:center'}, 'Gmail needs internet. No internet? Use Copy or Save.' + (CFG.email ? '' : ' Ask your teacher which email address to send it to.')));
+    box.appendChild(h('p', {class:'msg', id:'bdMsg', role:'status'}, S.msg));
+    box.appendChild(h('details', null, h('summary', null, 'See my results'), h('pre', {class:'rep'}, R.report)));
+    p.appendChild(box);
+    p.appendChild(h('div', {class:'acts', style:'justify-content:center;margin-top:16px'}, h('button', {type:'button', class:'bigbtn purple', 'data-k':'again', onclick:function(){ fresh(); S.screen = 'start'; render('h2'); }}, '↻ Start again')));
+    wrap.appendChild(p);
+  }
+  function setMsg(t){ S.msg = t; var el = document.getElementById('bdMsg'); if (el) el.textContent = t; if (auto) speak(t); }
+  function copyIt(){
+    var txt = S.result.report;
+    function fallback(){
+      var ta = h('textarea', {style:'position:fixed;left:-9999px'}); ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); setMsg('Copied. Paste it into an email or message to your teacher.'); } catch (e) { setMsg('Could not copy. Open "See my results" and copy the text.'); }
+      ta.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ setMsg('Copied. Paste it into an email or message to your teacher.'); }, fallback);
+    else fallback();
+  }
+
+  fresh();
+  render();
+})({"title":"Sales Skills","instructions":"Learn how to talk with customers and sell our mugs, bags and other printed items. You will practice taking an order, good manners and the tools you use to sell.","email":"burdettechris63@gmail.com","subject":"Sales Skills results","passRate":5,"levels":{"seq":true,"safe":true,"tool":true,"mc":true,"tf":true},"seqName":"Take a customer's order","stepWords":"both","safeQ":"Is this good selling?","yesName":"Good","noName":"Not good","safeCount":8,"safeHint":"Ask yourself: Would I like it if a seller did this to me? If not, it is not good.","taskCount":6,"choices":"3","mcCount":8,"tfCount":8,"shuffleOpts":true,"look":"friendly","readAloud":"tap","rate":"0.85","size":"large","hints":true,"showAnswer":true,"showScore":true,"showTimer":false,"embedded":false,"steps":[{"id":"s1","label":"Smile and say hello","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23e3f1fb%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%91%8B%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"s2","label":"Show the customer a sample","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23e3f1fb%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%E2%98%95%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"s3","label":"Ask what design they want","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23e3f1fb%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%8E%A8%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"s4","label":"Tell them the price","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23e3f1fb%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%92%B2%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"s5","label":"Write the order on the order form","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23e3f1fb%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%93%9D%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"s6","label":"Tell them when it will be ready","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23e3f1fb%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%93%85%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"s7","label":"Say thank you","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23e3f1fb%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%99%8F%3C%2Ftext%3E%3C%2Fsvg%3E"}],"safe":[{"id":"h1","label":"Smiling and saying hello to a customer","ans":"yes","why":"A friendly hello helps the customer feel welcome.","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23fff1e0%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%98%8A%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"h2","label":"Looking at your phone while a customer talks","ans":"no","why":"The customer feels ignored. Put your phone away and listen.","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23fff1e0%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%93%B1%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"h3","label":"Showing a finished mug so the customer can see it","ans":"yes","why":"People like to see what they are buying before they pay.","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23fff1e0%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%E2%98%95%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"h4","label":"Talking over the customer","ans":"no","why":"Let the customer finish talking. Then answer.","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23fff1e0%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%97%A3%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"h5","label":"Writing the order on the order form","ans":"yes","why":"The form helps everyone remember what the customer wants.","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23fff1e0%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%93%9D%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"h6","label":"Getting upset when someone says no","ans":"no","why":"It is OK if someone says no. Say \"Thank you anyway\" and smile.","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23fff1e0%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%98%A0%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"h7","label":"Asking again and again after the person said no","ans":"no","why":"This makes people uncomfortable. When someone says no, stop asking.","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23fff1e0%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%94%81%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"h8","label":"Showing the customer the design before the item is pressed","ans":"yes","why":"The customer can say yes or ask for a change before the item is made.","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23fff1e0%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%96%BC%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"h9","label":"Guessing the price when you do not know it","ans":"no","why":"Look at the price list or ask staff. Every customer pays the same price.","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23fff1e0%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%A4%B7%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"h10","label":"Saying thank you after a sale","ans":"yes","why":"Customers remember good manners and may buy again.","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23fff1e0%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%99%8F%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"h11","label":"Delivering the order on the day you promised","ans":"yes","why":"Keeping your promise helps customers trust you.","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23fff1e0%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%9A%9A%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"h12","label":"Counting the change back to the customer","ans":"yes","why":"Counting out loud shows the customer the change is right.","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23fff1e0%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%92%B5%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"h13","label":"Handing over a mug that is dirty or chipped","ans":"no","why":"Check every item before you deliver it. Tell staff if something is wrong.","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23fff1e0%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%9B%8D%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"h14","label":"Dressing neat and clean to meet customers","ans":"yes","why":"Customers trust a seller who looks ready for work.","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23fff1e0%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%91%94%3C%2Ftext%3E%3C%2Fsvg%3E"}],"tools":[{"id":"t1","label":"Order form","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23e9f6e6%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%93%9D%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"t2","label":"Sample mug","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23e9f6e6%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%E2%98%95%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"t3","label":"Price list","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23e9f6e6%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%93%8B%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"t4","label":"Design proof","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23e9f6e6%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%96%BC%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"t5","label":"Calculator","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23e9f6e6%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%A7%AE%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"t6","label":"Cash box","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23e9f6e6%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%92%B5%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"t7","label":"Receipt","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23e9f6e6%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%A7%BE%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"t8","label":"Flyer","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23e9f6e6%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%93%A3%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"t9","label":"Gift bag","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23e9f6e6%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%9B%8D%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"t10","label":"Phone","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23e9f6e6%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%93%9E%3C%2Ftext%3E%3C%2Fsvg%3E"}],"tasks":[{"id":"j1","label":"Write down what the customer wants","tool":"t1","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23f1ebfa%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%E2%9C%8D%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"j2","label":"Show what a finished mug looks like","tool":"t2","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23f1ebfa%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%91%80%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"j3","label":"Find out how much an item costs","tool":"t3","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23f1ebfa%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%E2%9D%93%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"j4","label":"Check that the customer likes the design before it is made","tool":"t4","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23f1ebfa%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%E2%9C%85%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"j5","label":"Add up the price of two items","tool":"t5","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23f1ebfa%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%E2%9E%95%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"j6","label":"Make change for the customer","tool":"t6","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23f1ebfa%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%92%B0%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"j7","label":"Give the customer a record that they paid","tool":"t7","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23f1ebfa%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%93%84%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"j8","label":"Tell lots of people about your products","tool":"t8","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23f1ebfa%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%93%A2%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"j9","label":"Hand the finished item to the customer nicely","tool":"t9","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23f1ebfa%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%8E%81%3C%2Ftext%3E%3C%2Fsvg%3E"},{"id":"j10","label":"Tell a customer that their order is ready","tool":"t10","src":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2218%22%20fill%3D%22%23f1ebfa%22%2F%3E%3Ctext%20x%3D%22120%22%20y%3D%22122%22%20font-size%3D%2292%22%20text-anchor%3D%22middle%22%20font-family%3D%22Apple%20Color%20Emoji%2CSegoe%20UI%20Emoji%2CNoto%20Color%20Emoji%2Csans-serif%22%3E%F0%9F%94%94%3C%2Ftext%3E%3C%2Fsvg%3E"}],"mcq":[{"id":"q1","q":"A customer walks up to your table. What is a good thing to say first?","opts":["Hi! Would you like to see our mugs and bags?","What do you want?","Nothing. Wait for them to talk.","You have to buy something."],"ans":0,"why":"A friendly hello and an offer to help is a good way to start a sale.","src":null},{"id":"q2","q":"A customer asks a question and you do not know the answer. What do you do?","opts":["Make up an answer","Say \"Let me check\" and ask staff","Ignore the question","Say \"That is not my job\""],"ans":1,"why":"It is OK not to know. Find the right answer so the customer gets good information.","src":null},{"id":"q3","q":"A person says \"No, thank you.\" What do you do?","opts":["Keep asking until they say yes","Say \"OK, thank you anyway\" and smile","Walk away without talking","Tell them they are making a mistake"],"ans":1,"why":"Stay polite. They may come back later or tell a friend about you.","src":null},{"id":"q4","q":"Why do we show the customer the design before we press the item?","opts":["So they can say yes or ask for changes before it is made","So the order takes longer","Because the press is broken","So they pay two times"],"ans":0,"why":"After an item is pressed, the design cannot be changed. Checking first saves time and money.","src":null},{"id":"q5","q":"A mug costs $6 to make. You sell it for $10. How much is your commission?","opts":["$10","$6","$4","$16"],"ans":2,"why":"Your commission is the money above the cost. $10 minus $6 is $4.","src":null},{"id":"q6","q":"What should you write on the order form?","opts":["Only your own name","The customer's name, the item, the design and how to reach them","Nothing. Just remember it.","Your favorite color"],"ans":1,"why":"The order form needs everything staff and the designer need to make the right item for the right person.","src":null},{"id":"q7","q":"A customer buys a mug. What is a good thing to say?","opts":["Would you like a matching bag too?","That is all you can buy.","Mugs are boring.","Hurry up."],"ans":0,"why":"Telling the customer about another item can make a bigger sale. Ask one time, nicely.","src":null},{"id":"q8","q":"When should you deliver the finished item?","opts":["Whenever you remember","On the day you told the customer","Only if they call you","Never"],"ans":1,"why":"Keep your promise. If the order will be late, tell the customer before the day.","src":null},{"id":"q9","q":"A customer is upset because their name is spelled wrong on the mug. What do you do?","opts":["Argue with them","Say sorry and tell staff so it can be fixed","Hide the mug","Laugh about it"],"ans":1,"why":"Say sorry, listen, and get help from staff. Good service keeps customers coming back.","src":null},{"id":"q10","q":"How do you know how much an item costs?","opts":["Guess","Look at the price list","Let the customer pick a price","Charge what you want"],"ans":1,"why":"The price list tells you the price. Every customer pays the same price.","src":null},{"id":"q11","q":"A customer pays $20 for a $12 item. How much change do you give?","opts":["$8","$12","$20","$32"],"ans":0,"why":"$20 minus $12 is $8. Count the change back to the customer.","src":null},{"id":"q12","q":"Why is listening important when you sell?","opts":["So you know what the customer wants","So you can talk more","It is not important","So the sale takes longer"],"ans":0,"why":"When you listen, you can make the item the customer really wants.","src":null}],"tf":[{"id":"f1","q":"It is OK to look at your phone while a customer is talking.","ans":"false","why":"Put your phone away. Give the customer your attention.","src":null},{"id":"f2","q":"Smiling and saying hello helps customers feel welcome.","ans":"true","why":"A friendly start makes people want to stop and look.","src":null},{"id":"f3","q":"If someone says no, you should keep asking until they say yes.","ans":"false","why":"When someone says no, say thank you and stop asking.","src":null},{"id":"f4","q":"You should write every order on the order form.","ans":"true","why":"The order form helps everyone make the right item.","src":null},{"id":"f5","q":"You can charge more if you think the customer has a lot of money.","ans":"false","why":"Everyone pays the price on the price list. That is fair.","src":null},{"id":"f6","q":"The customer should OK the design before the item is pressed.","ans":"true","why":"After pressing, the design cannot be changed.","src":null},{"id":"f7","q":"Your commission is the money above the cost of the item.","ans":"true","why":"If an item costs $6 to make and sells for $10, your commission is $4.","src":null},{"id":"f8","q":"If you do not know the answer to a question, it is better to guess.","ans":"false","why":"Say \"Let me check\" and ask staff.","src":null},{"id":"f9","q":"You should say thank you even when a person does not buy.","ans":"true","why":"Good manners leave a good feeling. They may buy next time.","src":null},{"id":"f10","q":"It is fine to deliver an order late without telling the customer.","ans":"false","why":"If an order will be late, tell the customer. Keep your promises.","src":null},{"id":"f11","q":"Showing a sample helps the customer decide.","ans":"true","why":"People like to see and hold what they are buying.","src":null},{"id":"f12","q":"You should check the item for mistakes before you deliver it.","ans":"true","why":"Find problems before the customer does. Tell staff if something is wrong.","src":null}]});
+</script>
+</body>
+</html>
